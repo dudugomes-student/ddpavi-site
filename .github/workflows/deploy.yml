@@ -9,11 +9,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22 }
-      - run: node --test test/site.test.mjs   # também gera dist/
+      - name: Montar o site (v1, HTML estático)
+        run: |
+          mkdir _site
+          cp -r index.html sobre.html contato.html style.css script.js assets CNAME _site/
       - uses: actions/upload-pages-artifact@v3
-        with: { path: dist }
+        with: { path: _site }
   deploy:
     needs: build
     runs-on: ubuntu-latest
